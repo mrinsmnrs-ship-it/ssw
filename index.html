@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>SSW Shortcut: Pabrik Makanan & Minuman</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap">
+<script type="importmap">{"imports":{"@material/web/":"https://esm.run/@material/web/"}}</script>
+<script type="module">
+import '@material/web/all.js';
+import {styles as typescale} from '@material/web/typography/md-typescale-styles.js';
+document.adoptedStyleSheets.push(typescale.styleSheet);
+</script>
+<style>
+:root{color-scheme:dark;
+--md-sys-color-primary:#ff3b3b;--md-sys-color-on-primary:#000;
+--md-sys-color-primary-container:#5a0b0b;--md-sys-color-on-primary-container:#ffdad6;
+--md-sys-color-secondary:#ffb4ab;--md-sys-color-on-secondary:#000;
+--md-sys-color-secondary-container:#3d1717;--md-sys-color-on-secondary-container:#ffdad6;
+--md-sys-color-surface:#000;--md-sys-color-on-surface:#f3eeee;--md-sys-color-on-surface-variant:#c9bdbc;
+--md-sys-color-surface-container:#130f0f;--md-sys-color-surface-container-high:#1c1616;
+--md-sys-color-surface-container-highest:#261e1e;--md-sys-color-surface-variant:#261e1e;
+--md-sys-color-outline:#8a7978;--md-sys-color-outline-variant:#3d3131;
+--md-ref-typeface-brand:Roboto,"Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;
+--md-ref-typeface-plain:Roboto,"Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;
+--ok:#4cc38a}
+*{box-sizing:border-box}
+html,body{margin:0;background:#000;color:var(--md-sys-color-on-surface);font-family:var(--md-ref-typeface-plain);-webkit-tap-highlight-color:transparent}
+main{max-width:680px;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) 16px max(24px,env(safe-area-inset-bottom))}
+h1{margin:4px 0 2px;color:var(--md-sys-color-primary)}
+.sub{margin:0 0 12px;color:var(--md-sys-color-on-surface-variant)}
+md-tabs{margin-bottom:8px;--md-primary-tab-container-color:#000}
+.chip{position:relative;flex:none;font:inherit;font-size:.875rem;font-weight:500;color:var(--md-sys-color-on-surface-variant);background:transparent;border:1px solid var(--md-sys-color-outline);border-radius:8px;padding:7px 14px;cursor:pointer}
+.chip.on{background:var(--md-sys-color-secondary-container);color:var(--md-sys-color-on-secondary-container);border-color:transparent}
+#chips{display:flex;gap:8px;overflow-x:auto;margin:6px 0 10px;padding-bottom:4px}
+md-outlined-text-field{width:100%;margin-bottom:12px}
+md-linear-progress{width:100%;margin:6px 0 10px}
+.r{position:relative;background:var(--md-sys-color-surface-container);border-left:4px solid var(--md-sys-color-primary);border-radius:16px;padding:12px 16px;margin-bottom:8px}
+.k{color:var(--md-sys-color-on-surface-variant)}
+.meta{color:var(--md-sys-color-on-surface-variant);margin:8px 0}
+.card,.opt{position:relative;display:block;width:100%;font:inherit;color:inherit;cursor:pointer;text-align:left;border:0}
+.card{min-height:230px;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;font-size:1.3rem;line-height:1.5;border-radius:28px;background:var(--md-sys-color-surface-container-high);transition:background .2s,box-shadow .2s}
+.card.back{background:var(--md-sys-color-primary-container);box-shadow:inset 0 0 0 2px var(--md-sys-color-primary)}
+.opt{background:var(--md-sys-color-surface-container);border-radius:16px;padding:14px 16px;margin-bottom:8px;box-shadow:inset 0 0 0 1px var(--md-sys-color-outline-variant);font-size:1rem;line-height:1.45}
+.opt.ok{box-shadow:inset 0 0 0 2px var(--ok);background:#0f2a1f}
+.opt.no{box-shadow:inset 0 0 0 2px var(--md-sys-color-primary);background:var(--md-sys-color-primary-container)}
+.q{margin:6px 0 14px;font-size:1.2rem;font-weight:700;line-height:1.4}
+.row{display:flex;gap:8px;margin-top:12px}.row>*{flex:1}
+.card,.opt.ok,.opt.no{animation:pop .22s cubic-bezier(.2,0,0,1)}
+@keyframes pop{from{transform:scale(.96);opacity:.55}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.card,.opt.ok,.opt.no{animation:none}}
+.big{font-size:2.6rem;font-weight:700;color:var(--md-sys-color-primary)}
+</style>
+</head>
+<body>
+<main>
+<h1 class="md-typescale-headline-small">SSW Shortcut: Pabrik Makanan & Minuman</h1>
+<p class="sub md-typescale-body-medium">Dari teks resmi OTAFF Ver 5.1 (2026). Isi: 食品衛生 dan 労働安全.</p>
+<md-tabs id="tabs"><md-primary-tab>Ringkasan</md-primary-tab><md-primary-tab>Kartu</md-primary-tab><md-primary-tab>Kuis</md-primary-tab></md-tabs>
+<div id="warn" hidden style="background:#5a0b0b;border-radius:12px;padding:10px 14px;margin:8px 0">Library Material gagal dimuat, jadi tampilan masih polos. Cek koneksi internet lalu muat ulang halaman.</div>
+<div id="chips"></div>
+<div id="app"></div>
+</main>
+<script type="module">
+const RAW=`Bahaya|3 jenis bahaya (危害要因)|Fisik 物理的 ・ Kimia 化学的 ・ Biologi 生物的
+Bahaya|Bahaya fisik|Logam, kaca, plastik, batu (硬質異物)
+Bahaya|Serangga, rambut, kertas: bahaya fisik?|Bukan (tidak keras), tapi tetap dilarang masuk karena bikin klaim dan retur
+Bahaya|Menemukan benda asing (異物)|Hentikan kerja, lapor 責任者 saat itu juga
+Bahaya|Bahaya kimia|Alergen, histamin, solanin, deterjen/disinfektan
+Bahaya|Bahaya biologi|Bakteri, virus, parasit, jamur
+Bahaya|Alergen wajib label (特定原材料)|9: udang, kepiting, kenari, gandum, soba, telur, susu, kacang tanah, kacang mete
+Bahaya|Kacang mete (カシューナッツ)|Mulai 1 April 2026 jadi wajib label
+Bahaya|Alergen anjuran label (準ずるもの)|20 jenis, contoh: almond, wijen, kedelai, ayam, sapi, babi, pistachio (baru 2026)
+Bahaya|Histamin ada di ikan apa|Ikan merah: tuna, aji, sarden, saba. Cegah: dinginkan/bekukan segera
+Bahaya|Solanin|Tunas dan kulit hijau kentang. Buang bagian itu
+Bahaya|Alat bekas bahan alergen|Wajib dicuci sebelum dipakai bahan lain. Talenan/pisau dipisah per bahan
+Bahaya|Sisa deterjen/disinfektan di bahan|Bilas bersih dengan air
+Mikroba|Campylobacter|Daging ayam. Diare, sakit perut, demam
+Mikroba|Salmonella|Telur, daging ayam. Diare, sakit perut, demam
+Mikroba|腸炎ビブリオ (Vibrio)|Seafood. Sakit perut, diare hebat
+Mikroba|O157 (E. coli EHEC)|Daging sapi, sayur, air sumur. Diare berdarah
+Mikroba|黄色ブドウ球菌 (Staph)|Berasal dari kulit/luka manusia. Onigiri, sandwich. Toksin TAHAN PANAS. Mual, muntah
+Mikroba|セレウス菌|Berspora, toksin tahan panas. Nasi goreng, olahan biji-bijian
+Mikroba|ウェルシュ菌|Berspora. Kari, stew. Tumbuh saat makanan dingin perlahan
+Mikroba|ボツリヌス菌|Berspora. Makanan botol/retort. Sulit bernapas
+Mikroba|Bakteri berspora (芽胞)|セレウス・ウェルシュ・ボツリヌス
+Mikroba|Syarat bakteri berkembang|Suhu, air, nutrisi
+Mikroba|3 prinsip cegah keracunan|つけない (jangan tempel) ・ 増やさない (jangan biarkan berkembang) ・ やっつける (bunuh)
+Mikroba|Racun tahan panas, cegahnya|Jangan biarkan berkembang (Staph, Cereus)
+Mikroba|Norovirus|Kerang/tiram. Berkembang di usus manusia, TIDAK di makanan
+Mikroba|4 prinsip norovirus|持ち込まない ・ つけない ・ やっつける ・ 拡げない
+Mikroba|Norovirus vs alkohol|Tidak mati. Pakai natrium hipoklorit 200ppm
+Mikroba|Anisakis (parasit)|Ikan mentah: saba, sarden, salmon, aji, cumi. Sakit perut hebat
+Mikroba|Makanan berjamur|Jangan dipakai
+Angka|Bakteri paling cepat tumbuh|30–40℃ (tumbuh di 20–50℃)
+Angka|Bakteri hampir tak tumbuh|≤4℃. Tak tumbuh sama sekali di ≤ −15℃
+Angka|Bunuh bakteri umum|Suhu pusat 75℃, minimal 1 menit
+Angka|Bunuh norovirus|Suhu pusat 85–90℃, minimal 90 detik
+Angka|Bunuh spora (セレウス菌)|Suhu pusat 120℃, minimal 4 menit
+Angka|Bunuh Anisakis|≥70℃, atau 60℃ 1 menit, atau beku −20℃ ≥24 jam
+Angka|Dinginkan setelah dimasak|30 menit sampai 20℃, atau 60 menit sampai 10℃
+Angka|Disinfeksi natrium hipoklorit|200ppm 5 menit, atau 100ppm 10 menit
+Angka|Cuci tangan: gosok sabun / bilas|±30 detik / ±20 detik
+Angka|Batas hukum suhu freezer / kulkas|≤ −15℃ / ≤10℃
+Angka|Suhu yang diukur saat memanaskan|Suhu PUSAT bahan
+Simpan|Beras|≤15℃
+Simpan|Daging, ham, sosis, bacon|≤10℃
+Simpan|Daging beku|≤ −15℃
+Simpan|Ikan segar|≤5℃
+Simpan|Hasil laut beku, frozen food, telur beku|≤ −18℃
+Simpan|Telur bercangkang / telur cair|≤10℃ / ≤8℃
+Simpan|Susu, krim, lemak padat (margarin)|≤10℃
+Simpan|Mentega, keju, susu kental|≤15℃
+Simpan|Tepung, gula, garam, shoyu|Suhu ruang, tempat kering
+Simpan|Sayur dan buah segar|Sekitar 10℃
+Simpan|賞味期限|Batas enak. Lewat masih bisa dimakan, tapi pabrik umumnya tak memakainya
+Simpan|消費期限|Lewat = JANGAN dipakai sama sekali (risiko keracunan)
+Simpan|先入れ先出し|Barang masuk duluan, dipakai/dikirim duluan (FIFO)
+Simpan|Isi kulkas / freezer|Jangan dijejali. Freezer cukup 8–9 bagian. Pintu jangan dibiarkan terbuka
+Higiene|5S|整理 buang yg tak perlu ・ 整頓 tata rapi ・ 清掃 bersihkan ・ 清潔 jaga bersih ・ 習慣付け patuhi aturan
+Higiene|交差汚染|Yang bersih bersentuhan dengan yang kotor lalu tercemar
+Higiene|清潔作業区域 (zona bersih)|Makanan yg sudah disterilkan: topping, pengisian, pengemasan
+Higiene|準清潔作業区域 (zona semi)|Bahan sebelum sterilisasi: persiapan, pemanasan
+Higiene|汚染作業区域 (zona kotor)|Penerimaan bahan, kardus pengiriman
+Higiene|Kardus/kontainer bahan|Jangan dibawa ke zona semi atau zona bersih
+Higiene|健康チェック sebelum kerja|Diare, demam, mual, luka di jari: wajib lapor 責任者
+Higiene|Sakit atau luka saat bekerja|Hentikan kerja, lapor segera
+Higiene|Urutan memakai seragam|Sikat rambut, hairnet, topi, seragam, cek
+Higiene|Dilarang di area kerja|Kuku panjang/palsu, perhiasan, jam, HP, parfum, makan, minum, rokok
+Higiene|Stapler, klip, pensil dilarang karena|Bisa jadi benda asing (staples, klip, ujung pensil patah)
+Higiene|Kapan cuci tangan|Masuk area, mulai kerja, usai toilet, usai sentuh daging/ikan/telur mentah, sebelum sentuh makanan, pindah dari zona kotor
+Higiene|Ganti sarung tangan saat|Ganti bahan, robek, usai toilet/istirahat, sentuh bahan steril, ganti makanan
+Higiene|Mesin dicuci kapan|Tiap ganti bahan, usai kerja, tiap hari. Bagian kena makanan didisinfeksi
+Higiene|Lantai & saluran air|Lantai jangan dibiarkan basah. Saluran air dibuka tutupnya saat dicuci
+Higiene|Penyimpanan bahan kimia|Terpisah dari bahan, diberi label nama. Tanpa label: lapor
+Higiene|Menerima bahan (受入検査)|Cek dokumen, tampilan, bau, ukuran, kemasan, tanggal, suhu. Busuk/rusak/kadaluarsa: tolak
+Higiene|Metal detector|Tes dgn test piece sebelum dan sesudah produksi. Tak normal: lapor segera
+Higiene|X線異物検出機|Deteksi batu, kaca. Plastik sulit terdeteksi
+Higiene|Uji mikroba umum|Jumlah bakteri umum, E. coli, koliform
+Higiene|Saat membuka kemasan bahan|Potongan kemasan jangan masuk produk (jangan potong 2x di tempat sama, cocokkan potongan)
+HACCP|HACCP singkatan|Hazard Analysis and Critical Control Point
+HACCP|HACCP terdiri dari|Higiene umum + pengendalian titik kritis (CCP)
+HACCP|7 prinsip HACCP|1 analisis bahaya ・ 2 tentukan CCP ・ 3 batas kritis ・ 4 monitoring ・ 5 tindakan korektif ・ 6 verifikasi ・ 7 pencatatan
+HACCP|5 CCP khas|Pemanasan, pendinginan setelah panas, disinfeksi kimia, metal detector, X-ray
+HACCP|管理基準からの逸脱|Batas kritis tak terpenuhi (mis. 70℃ padahal harus 75℃). Segera lapor 責任者
+HACCP|改善措置 (2 hal)|Perbaiki penyebab, dan putuskan nasib produk (buang/buat ulang)
+HACCP|Aturan pencatatan|Catat saat mengukur. Jangan sebelum, jangan ditunda, jangan palsu, jangan koreksi sendiri
+K3|3 kecelakaan terbanyak|転倒 (jatuh) 31,3% ・ はさまれ・巻き込まれ (terjepit/terlilit) 19,2% ・ 切れ・こすれ (teriris) 10,8%
+K3|Pekerja pengalaman <3 tahun|Sekitar separuh korban kecelakaan
+K3|8 jenis kecelakaan|Jatuh, terjepit, teriris, terjatuh dari tinggi, luka bakar, sakit pinggang, heatstroke, tabrakan
+K3|激突 (tabrakan)|Terutama dengan forklift
+K3|5 kunci cegah kecelakaan|5S, pakaian benar, patuhi SOP dan aturan, pakai mesin benar, hati-hati bahan kimia
+K3|高所作業|Kerja di ketinggian ≥2 m. Pakai helm
+K3|Kacamata pelindung|Bahan kimia, serbuk, cuci tekanan tinggi
+K3|Sarung tangan karet|Cegah luka bakar/kimia. Jangan celup ke cairan panas
+K3|Sarung tangan anti sayat|Mesh: pisau. Rantai baja: daging dan sayur keras (labu)
+K3|Sepatu pengaman (安全靴)|Lindungi jari kaki dan tumit
+K3|Sumbat telinga|Tempat bising
+K3|Aturan di lorong|Jangan lari, ikut jalur, kontak mata dgn pengemudi forklift, jangan lewat bawah konveyor
+K3|指差呼称|Tunjuk dan ucapkan nama/kondisi, misalnya sebelum menyalakan mesin
+K3|始業前点検|Cek kotoran, bau, suara/getaran, mata pisau, baut hilang, alat pengaman, lampu
+K3|Mesin macet|Tekan tombol stop, pastikan berhenti. JANGAN masukkan tangan saat listrik ON
+K3|非常停止ボタン|Hal pertama saat darurat: hentikan mesin
+K3|フェールセーフ|Mesin otomatis berhenti saat ada gangguan (mis. pintu dibuka)
+K3|フールプルーフ|Desain agar kelalaian tak jadi celaka (mis. penutup pengaman)
+K3|Perbaiki konveyor|Matikan sakelar, gantung papan 故障対応中
+K3|Perawatan mesin|Papan 点検整備中, kunci sakelar, cek alat pengaman
+K3|Klorin + deterjen asam|Gas klorin beracun. Jangan dicampur
+K3|Alkohol disinfektan|Jauhkan dari oven/penggorengan (bisa terbakar)
+K3|Ada korban celaka|Jangan mendekat panik (二次災害). Teriak beri tahu, stop mesin, ikuti 責任者
+K3|Hukum ハインリッヒ|1 celaka besar : 29 ringan : 300 ヒヤリ・ハット
+K3|ヒヤリ・ハット|Nyaris celaka. Laporkan sekecil apa pun
+K3|KYT (危険予知訓練)|Latihan menebak bahaya tersembunyi dengan pola pikir “mungkin ada bahaya”
+K3|Penanganan heatstroke|Lapor, pindah ke tempat sejuk, istirahat, longgarkan baju, dinginkan leher/ketiak/pangkal paha, minum air garam
+K3|Mengangkat beban berat|Dekatkan badan, tekuk lutut, angkat sambil meluruskan lutut. Pakai troli
+K3|Tangga lipat (脚立)|Pasang 開き止め金具, satu tangan bebas untuk berpegangan
+K3|Slicer roti|Pakai 押し板 (pendorong), jangan dorong dengan tangan
+Rambu|立入禁止|Dilarang masuk
+Rambu|走るな / 回転物に手を出すな|Dilarang lari / jangan dekatkan tangan ke benda berputar
+Rambu|足元注意|Awas langkah (licin/ada undakan)
+Rambu|頭上注意|Awas kepala
+Rambu|感電注意|Awas sengatan listrik
+Rambu|高温注意 / やけど注意|Awas permukaan panas / luka bakar
+Rambu|はさまれ注意|Awas terjepit
+Rambu|切断注意|Awas teriris
+Rambu|転落注意|Awas jatuh
+Rambu|ゴーグル着用|Wajib pakai kacamata pelindung
+Rambu|非常口|Pintu darurat
+Rambu|消火器|Alat pemadam api`;
+const D=RAW.split('\n').map(l=>l.split('|'));
+const cats=['Semua',...new Set(D.map(x=>x[0]))];
+let cat='Semua',mode='list',known={},idx=0,flip=false,onlyNew=false,Q=null,term='';
+try{known=JSON.parse(localStorage.getItem('ssw-known')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('ssw-known',JSON.stringify(known))}catch(e){}};
+const $=s=>document.querySelector(s);
+const pool=()=>D.filter(x=>cat==='Semua'||x[0]===cat);
+const shuf=a=>a.map(v=>[Math.random(),v]).sort((p,q)=>p[0]-q[0]).map(p=>p[1]);
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+const rip='<md-ripple></md-ripple>';
+function chips(){
+ $('#chips').innerHTML=cats.map(c=>`<button class="chip ${c===cat?'on':''}" data-c="${c}">${rip}${c}</button>`).join('');
+}
+function list(){
+ const t=term.toLowerCase();
+ const rows=pool().filter(x=>!t||(x[1]+x[2]).toLowerCase().includes(t));
+ return rows.map(x=>`<div class="r"><div class="k md-typescale-label-large">${esc(x[1])}</div><div class="md-typescale-body-large">${esc(x[2])}</div></div>`).join('')||'<p class="meta">Tidak ada hasil. Coba kata lain.</p>';
+}
+function cards(){
+ const all=pool(),n=all.filter(y=>known[y[1]]).length;
+ const p=all.filter(x=>!onlyNew||!known[x[1]]);
+ const bar=`<md-linear-progress value="${all.length?n/all.length:0}"></md-linear-progress>`;
+ if(!p.length)return `${bar}<p class="meta">Semua kartu di bagian ini sudah kamu hafal.</p><div class="row"><md-outlined-button id="only">Tampilkan semua kartu</md-outlined-button><md-filled-button id="all">Ulang dari awal</md-filled-button></div>`;
+ idx%=p.length;const x=p[idx];
+ return `${bar}<p class="meta md-typescale-body-medium">Kartu ${idx+1} dari ${p.length} · hafal ${n}/${all.length}. Ketuk kartu untuk membalik.</p>
+ <button class="card ${flip?'back':''}" id="card">${rip}${esc(flip?x[2]:x[1])}</button>
+ <div class="row"><md-outlined-button id="nope">Belum hafal</md-outlined-button><md-filled-button id="yes">Hafal</md-filled-button></div>
+ <div class="row"><md-outlined-button id="only">${onlyNew?'Tampilkan semua kartu':'Hanya yang belum hafal'}</md-outlined-button></div>`;
+}
+function newQuiz(){
+ const p=pool();
+ if(p.length<4){Q=null;return}
+ const all=[...new Set(D.map(x=>x[2]))];
+ const qs=shuf(p).slice(0,10).map(x=>{
+  const same=[...new Set(p.map(y=>y[2]))].filter(a=>a!==x[2]);
+  const rest=all.filter(a=>a!==x[2]&&!same.includes(a));
+  const wrong=[...shuf(same),...shuf(rest)].slice(0,3);
+  return{q:x[1],a:x[2],o:shuf([x[2],...wrong])};
+ });
+ Q={qs,n:0,score:0,pick:null};
+}
+function quiz(){
+ if(!Q)return '<p class="meta">Pilih kategori dengan minimal 4 butir untuk kuis.</p>';
+ const bar=`<md-linear-progress value="${Q.n/Q.qs.length}"></md-linear-progress>`;
+ if(Q.n>=Q.qs.length)return `${bar}<div class="r"><div class="k md-typescale-label-large">Skor akhir</div><div class="big">${Q.score} / ${Q.qs.length}</div></div><div class="row"><md-filled-button id="again">Main lagi</md-filled-button></div>`;
+ const c=Q.qs[Q.n];
+ return `${bar}<p class="meta md-typescale-body-medium">Soal ${Q.n+1} dari ${Q.qs.length} · benar ${Q.score}</p><div class="q">${esc(c.q)}</div>`
+ +c.o.map((o,i)=>{
+  let k='',m='';if(Q.pick!==null){if(o===c.a){k='ok';m='✓ '}else if(i===Q.pick){k='no';m='✕ '}}
+  return `<button class="opt ${k}" data-o="${i}">${rip}${m}${esc(o)}</button>`}).join('')
+ +(Q.pick!==null?`<div class="row"><md-filled-button id="next">${Q.n+1===Q.qs.length?'Lihat skor':'Soal berikutnya'}</md-filled-button></div>`:'');
+}
+function draw(){
+ chips();const a=$('#app');
+ if(mode==='list'){
+  a.innerHTML=`<md-outlined-text-field id="s" type="search" label="Cari istilah, angka, atau kata kunci" value="${esc(term)}"></md-outlined-text-field><div id="L">${list()}</div>`;
+  $('#s').addEventListener('input',e=>{term=e.target.value;$('#L').innerHTML=list()});
+ }else if(mode==='cards')a.innerHTML=cards();
+ else{if(!Q)newQuiz();a.innerHTML=quiz()}
+}
+$('#tabs').addEventListener('change',e=>{mode=['list','cards','quiz'][e.target.activeTabIndex];idx=0;flip=false;Q=null;draw()});
+document.addEventListener('click',e=>{
+ const b=e.target.closest('md-filled-button,md-outlined-button,button.chip,button.card,button.opt');if(!b)return;
+ if(b.dataset.c){cat=b.dataset.c;idx=0;flip=false;Q=null;draw()}
+ else if(b.id==='card'){flip=!flip;draw()}
+ else if(b.id==='yes'||b.id==='nope'){
+  const p=pool().filter(x=>!onlyNew||!known[x[1]]);const x=p[idx%p.length];
+  if(b.id==='yes'){known[x[1]]=1;if(onlyNew)idx--}else delete known[x[1]];
+  save();idx=Math.max(idx+1,0);flip=false;draw()}
+ else if(b.id==='only'){onlyNew=!onlyNew;idx=0;flip=false;draw()}
+ else if(b.id==='all'){known={};save();idx=0;draw()}
+ else if(b.dataset.o!==undefined&&Q&&Q.pick===null){
+  Q.pick=+b.dataset.o;if(Q.qs[Q.n].o[Q.pick]===Q.qs[Q.n].a)Q.score++;draw()}
+ else if(b.id==='next'){Q.n++;Q.pick=null;draw()}
+ else if(b.id==='again'){Q=null;draw()}
+});
+draw();
+setTimeout(()=>{if(!customElements.get('md-filled-button'))$('#warn').hidden=false},4000);
+</script>
+</body>
+</html>
